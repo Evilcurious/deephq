@@ -1,10 +1,24 @@
 // ---------- Shared ----------
 const toggle = document.querySelector('.nav-toggle');
 const links = document.querySelector('.nav-links');
-if (toggle && links) toggle.addEventListener('click', () => links.classList.toggle('open'));
+if (toggle && links) {
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  });
+  links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open navigation');
+  }));
+}
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmtPrice = (site, s) => `${site.currency}${Number(s.price).toLocaleString()}` + (s.period === 'one-time' ? ' one-time' : `/${s.period}`);
+const fmtPrice = (site, s) => {
+  if (s.period === 'quote') return 'Custom quote';
+  return `${site.currency}${Number(s.price).toLocaleString()}` + (s.period === 'one-time' ? ' one-time' : `/${s.period}`);
+};
 
 async function loadSite() {
   try {
@@ -16,10 +30,10 @@ async function loadSite() {
 
 function serviceCard(s) {
   return `<a class="card card-link" href="/order?service=${encodeURIComponent(s.id)}" title="Order ${esc(s.name)}">
-    <div class="icon">${esc(s.icon)}</div>
+    <div class="service-icon" aria-hidden="true">${esc(s.icon)}</div>
     <h3>${esc(s.name)}</h3>
     <p>${esc(s.description)}</p>
-    <span class="card-cta">Order this service →</span>
+    <span class="card-cta">Discuss this service <span aria-hidden="true">↗</span></span>
   </a>`;
 }
 
@@ -30,16 +44,20 @@ loadSite().then(site => {
     if (a.dataset.wa === 'text') a.textContent = '+' + site.whatsapp;
   });
 
-  // Stats
-  Object.entries(site.stats).forEach(([k, v]) => {
+  // Stats (kept for sites that still include the editable stat fields)
+  Object.entries(site.stats || {}).forEach(([k, v]) => {
     document.querySelectorAll(`[data-stat="${k}"]`).forEach(el => el.textContent = v);
   });
 
-  // Service lists
+  // Service lists: feature the newest AI offerings on the homepage, regardless of
+  // the order of services already saved in the admin database.
+  const featuredOrder = ['ai-automation', 'ai-agents', 'ai-chatbot', 'ai-integrations', 'meta-ads', 'social-media'];
+  const servicesById = new Map((site.services || []).map(s => [s.id, s]));
+  const featuredServices = featuredOrder.map(id => servicesById.get(id)).filter(Boolean);
   const home = document.getElementById('homeServices');
-  if (home) home.innerHTML = site.services.slice(0, 3).map(serviceCard).join('');
+  if (home) home.innerHTML = featuredServices.map(serviceCard).join('');
   const all = document.getElementById('allServices');
-  if (all) all.innerHTML = site.services.map(serviceCard).join('');
+  if (all) all.innerHTML = (site.services || []).map(serviceCard).join('');
 
   // ---------- Order page ----------
   const form = document.getElementById('orderForm');
@@ -48,9 +66,9 @@ loadSite().then(site => {
   const box = document.getElementById('serviceChecks');
   const params = new URLSearchParams(location.search);
   const pre = (params.get('service') || '').split(',');
-  box.innerHTML = site.services.map((s, i) => `
+  box.innerHTML = site.services.map(s => `
     <label class="check">
-      <input type="checkbox" name="services" value="${esc(s.id)}" ${pre.includes(s.id) || (!params.get('service') && i < 2) ? 'checked' : ''} />
+      <input type="checkbox" name="services" value="${esc(s.id)}" ${pre.includes(s.id) ? 'checked' : ''} />
       <span>${esc(s.name)}<small>${esc(fmtPrice(site, s))}</small></span>
     </label>`).join('');
 
@@ -65,12 +83,14 @@ loadSite().then(site => {
     sumList.innerHTML = sel.length
       ? sel.map(s => `<div class="summary-row"><span>${esc(s.name)}</span><span>${esc(fmtPrice(site, s))}</span></div>`).join('')
       : '<div class="summary-row"><span>No services selected</span></div>';
-    const monthly = sel.filter(s => s.period !== 'one-time').reduce((a, s) => a + Number(s.price), 0);
-    const once = sel.filter(s => s.period === 'one-time').reduce((a, s) => a + Number(s.price), 0);
-    let t = [];
-    if (monthly) t.push(`${site.currency}${monthly.toLocaleString()}/mo`);
-    if (once) t.push(`${site.currency}${once.toLocaleString()} one-time`);
-    sumTotal.textContent = t.join(' + ') || `${site.currency}0`;
+    const billable = sel.filter(s => s.period !== 'quote');
+    const monthly = billable.filter(s => s.period !== 'one-time').reduce((a, s) => a + Number(s.price), 0);
+    const once = billable.filter(s => s.period === 'one-time').reduce((a, s) => a + Number(s.price), 0);
+    const totals = [];
+    if (monthly) totals.push(`${site.currency}${monthly.toLocaleString()}/mo`);
+    if (once) totals.push(`${site.currency}${once.toLocaleString()} one-time`);
+    if (sel.some(s => s.period === 'quote')) totals.push('Custom quote');
+    sumTotal.textContent = totals.join(' + ') || `${site.currency}0`;
   }
   checks().forEach(c => c.addEventListener('change', updateSummary));
   updateSummary();

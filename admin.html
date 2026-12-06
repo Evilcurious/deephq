@@ -110,7 +110,7 @@
             <div class="form-group"><label>Name</label><input class="f-name" value="${esc(s.name)}" /></div>
             <div class="form-group"><label>Price</label><input class="f-price" type="number" min="0" value="${esc(s.price)}" /></div>
             <div class="form-group"><label>Billing</label>
-              <select class="f-period"><option value="mo" ${s.period==='mo'?'selected':''}>per month</option><option value="one-time" ${s.period==='one-time'?'selected':''}>one-time</option></select>
+              <select class="f-period"><option value="mo" ${s.period==='mo'?'selected':''}>per month</option><option value="one-time" ${s.period==='one-time'?'selected':''}>one-time</option><option value="quote" ${s.period==='quote'?'selected':''}>custom quote</option></select>
             </div>
           </div>
           <div class="form-group"><label>Description</label><textarea class="f-desc">${esc(s.description)}</textarea></div>
@@ -134,6 +134,7 @@
       })).filter(s => s.name);
       services.forEach(s => { if (!s.id) s.id = slug(s.name); });
       return {
+        schemaVersion: site.schemaVersion || 2,
         whatsapp: $('#whatsapp').value.replace(/\D/g, ''),
         currency: $('#currency').value || '$',
         stats: { brands: $('#st-brands').value, adSpend: $('#st-adSpend').value, roas: $('#st-roas').value, monitoring: $('#st-monitoring').value },
@@ -176,7 +177,7 @@
     $('#pw').addEventListener('keydown', e => e.key === 'Enter' && login());
     $('#logout').onclick = () => { sessionStorage.removeItem('deephq_pw'); location.reload(); };
     $('#reload').onclick = load;
-    $('#addSvc').onclick = () => { site = collect(); site.services.push({ id: '', icon: '⭐', name: 'New Service', description: '', price: 0, period: 'mo' }); render(); };
+    $('#addSvc').onclick = () => { site = collect(); site.services.push({ id: '', icon: '✦', name: 'New Service', description: '', price: 0, period: 'quote' }); render(); };
     $('#services').addEventListener('click', e => {
       const b = e.target.closest('button[data-act]'); if (!b) return;
       const i = +b.closest('.svc').dataset.i; site = collect();
