@@ -14,12 +14,11 @@ async function loadSite() {
   return (await fetch('/data/site.json?v=' + Date.now(), { cache: 'no-store' })).json();
 }
 
-function serviceCard(site, s, withPrice) {
+function serviceCard(s) {
   return `<a class="card card-link" href="/order?service=${encodeURIComponent(s.id)}" title="Order ${esc(s.name)}">
     <div class="icon">${esc(s.icon)}</div>
     <h3>${esc(s.name)}</h3>
     <p>${esc(s.description)}</p>
-    ${withPrice ? `<div class="price-tag">${esc(fmtPrice(site, s))}</div>` : ''}
     <span class="card-cta">Order this service →</span>
   </a>`;
 }
@@ -38,9 +37,9 @@ loadSite().then(site => {
 
   // Service lists
   const home = document.getElementById('homeServices');
-  if (home) home.innerHTML = site.services.slice(0, 3).map(s => serviceCard(site, s, false)).join('');
+  if (home) home.innerHTML = site.services.slice(0, 3).map(serviceCard).join('');
   const all = document.getElementById('allServices');
-  if (all) all.innerHTML = site.services.map(s => serviceCard(site, s, true)).join('');
+  if (all) all.innerHTML = site.services.map(serviceCard).join('');
 
   // ---------- Order page ----------
   const form = document.getElementById('orderForm');
