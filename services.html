@@ -3,81 +3,100 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Services — DEEP.HQ</title>
-  <meta name="description" content="DeepHQ services: social media management, Meta Ads management, AI content creation, analytics and more." />
+  <title>Services — DEEP.HQ AI Systems &amp; Digital Growth</title>
+  <meta name="description" content="Explore DEEP.HQ services: AI automation, custom AI agents, chatbots, website and ERP integrations, social media, and Meta Ads." />
+  <meta name="theme-color" content="#091225" />
   <link rel="icon" href="/assets/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
-
   <header class="header">
     <div class="container nav">
-      <a href="/" class="logo"><img src="/assets/logo.svg" alt="DEEP.HQ logo" /> <span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a>
-      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
-      <ul class="nav-links">
-        <li><a href="/">Home</a></li>
-        <li><a href="/services" class="active">Services</a></li>
-        <li><a href="/reviews">Reviews</a></li>
-        <li><a href="/order" class="btn btn-primary" style="padding:10px 22px;">Order Now</a></li>
-      </ul>
+      <a href="/" class="logo" aria-label="DEEP.HQ home">
+        <img src="/assets/logo.svg" alt="" />
+        <span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">☰</button>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="/">Home</a></li>
+          <li><a href="/services" class="active">Services</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/reviews">Reviews</a></li>
+          <li><a href="/order" class="btn btn-primary nav-cta">Let's Talk <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
-  <section class="page-hero">
-    <div class="container">
-      <span class="eyebrow">Our Services</span>
-      <h1>AI-Powered Marketing Services</h1>
-      <p>Full-service social media and Meta Ads management, built to deliver measurable growth for your brand.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="grid grid-3" id="allServices"></div>
-      <div style="text-align:center;margin-top:44px;">
-        <a href="/order" class="btn btn-primary">Order Services →</a>
+  <main>
+    <section class="page-hero" id="top">
+      <div class="container page-hero-content">
+        <span class="eyebrow eyebrow-dark"><span class="eyebrow-dot"></span> AI SYSTEMS · DIGITAL GROWTH</span>
+        <h1>Services built for <em>what’s next.</em></h1>
+        <p>Practical AI and performance marketing—from automating everyday work to connecting the tools your business relies on.</p>
+        <div class="page-hero-tags" aria-label="Service categories">
+          <span>Automation</span><span>AI agents</span><span>Web &amp; ERP integrations</span><span>Meta Ads</span>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="cta">
-        <h2>Not Sure What You Need?</h2>
-        <p>Place an order and our team will recommend the best setup for your goals on WhatsApp — free of charge.</p>
-        <a href="/order" class="btn btn-light">Order Now</a>
+    <section class="section service-section">
+      <div class="container">
+        <div class="section-head section-head-left services-intro">
+          <span class="eyebrow eyebrow-light">Our capabilities</span>
+          <h2>One focused team. <em>More ways forward.</em></h2>
+          <p>Choose a service to get started. We’ll tailor the scope to your business, your systems, and the outcomes you care about.</p>
+        </div>
+        <div class="grid grid-3 service-grid" id="allServices" aria-live="polite"></div>
+        <div class="services-bottom-note"><span class="note-star">✦</span> Need a combination? We can bring multiple capabilities into one project.</div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta">
+          <span class="eyebrow eyebrow-dark">Let’s find the right fit</span>
+          <h2>Not sure where to start? <em>We’ll help you map it out.</em></h2>
+          <p>Share what’s slowing your team down or where you want to grow. We’ll recommend a clear next step.</p>
+          <div class="cta-actions">
+            <a href="/order" class="btn btn-primary">Talk through your project <span aria-hidden="true">↗</span></a>
+            <a href="/#about" class="btn btn-outline-light">About DEEP.HQ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
-        <div>
-          <a href="/" class="logo"><img src="/assets/logo.svg" alt="DEEP.HQ logo" /> <span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a>
-          <p>AI-powered digital marketing agency specializing in social media management and Meta Ads.</p>
+        <div class="footer-brand">
+          <a href="/" class="logo"><img src="/assets/logo.svg" alt="" /><span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a>
+          <p>AI systems, business integrations, and performance marketing—designed to move your business forward.</p>
         </div>
         <div>
-          <h4>Pages</h4>
+          <h4>Explore</h4>
           <ul>
-            <li><a href="/">Home</a></li>
             <li><a href="/services">Services</a></li>
-        <li><a href="/reviews">Reviews</a></li>
-            <li><a href="/order">Order</a></li>
+            <li><a href="/#about">About DEEP.HQ</a></li>
+            <li><a href="/reviews">Reviews</a></li>
+            <li><a href="/order">Start a project</a></li>
           </ul>
         </div>
         <div>
           <h4>Contact</h4>
           <ul>
-            <li>hello@deephq.agency</li>
-            <li><a data-wa="text" href="https://wa.me/923296976009" target="_blank">+923296976009</a> (WhatsApp)</li>
-            <li>Mon–Fri, 9am–6pm</li>
+            <li><a href="mailto:hello@deephq.agency">hello@deephq.agency</a></li>
+            <li><a data-wa="text" href="https://wa.me/923296976009" target="_blank" rel="noopener">+923296976009</a></li>
+            <li>Mon–Fri · 9am–6pm</li>
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">© 2026 DEEP.HQ. All rights reserved.</div>
+      <div class="footer-bottom"><span>© 2026 DEEP.HQ. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
     </div>
   </footer>
 

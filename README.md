@@ -1,6 +1,6 @@
-# DEEP.HQ — Website
+# DEEP.HQ — AI Systems & Digital Growth
 
-Static 3-page website (Home, Services, Order) for DEEP.HQ — AI digital marketing, social media management & Meta Ads.
+A responsive website for DEEP.HQ, covering AI automation, agents, chatbots, business-system integrations, social media, and Meta Ads. The Home page includes the About section and CEO profile.
 
 ## Deploy on Vercel
 This repo is connected to Vercel via GitHub. **Every push to `main` auto-deploys production**; other branches get preview URLs.
@@ -19,7 +19,7 @@ python3 -m http.server 8000
 
 ## Admin panel
 Visit `/admin` — password **evil123** (override with the `ADMIN_PASSWORD` env var if you want to change it).
-Edit services (name, description, price), home-page stats, WhatsApp number, and delete reviews.
+Edit services (name, description, billing, and price or custom-quote terms), home-page stats, WhatsApp number, and reviews.
 
 Saved data is stored in **Vercel Blob**. One-time setup: Vercel project → **Storage** → **Create Database** → **Blob** → **Connect** → Redeploy.
 Stores connected this way use **OIDC**: Vercel injects `BLOB_STORE_ID` and attaches a short-lived identity token to each request, so there is no token to copy or rotate.

@@ -4,10 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Order — DEEP.HQ</title>
-  <meta name="description" content="Order your DeepHQ social media management or Meta Ads plan." />
+  <meta name="description" content="Start a DEEP.HQ project for AI automation, agents, chatbots, business integrations, or digital marketing." />
+  <meta name="theme-color" content="#091225" />
   <link rel="icon" href="/assets/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
@@ -15,21 +17,22 @@
   <header class="header">
     <div class="container nav">
       <a href="/" class="logo"><img src="/assets/logo.svg" alt="DEEP.HQ logo" /> <span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a>
-      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+      <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
       <ul class="nav-links">
         <li><a href="/">Home</a></li>
         <li><a href="/services">Services</a></li>
+        <li><a href="/#about">About</a></li>
         <li><a href="/reviews">Reviews</a></li>
-        <li><a href="/order" class="btn btn-primary active" style="padding:10px 22px;">Order Now</a></li>
+        <li><a href="/order" class="btn btn-primary active nav-cta">Let's Talk <span aria-hidden="true">↗</span></a></li>
       </ul>
     </div>
   </header>
 
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">Order</span>
-      <h1>Start Growing Today</h1>
-      <p>Fill in the details below and confirm — your order will be sent to us directly on WhatsApp.</p>
+      <span class="eyebrow eyebrow-dark">Start a project</span>
+      <h1>Let’s build what’s next.</h1>
+      <p>Tell us a little about your business and what you want to improve. Your project brief will open in WhatsApp.</p>
     </div>
   </section>
 
@@ -75,8 +78,9 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label for="budget">Monthly Ad Budget</label>
+              <label for="budget">Monthly Ad Budget (if applicable)</label>
               <select id="budget" name="budget">
+                <option>Not applicable / not sure</option>
                 <option>Under $1,000</option>
                 <option>$1,000 – $5,000</option>
                 <option>$5,000 – $10,000</option>
@@ -91,11 +95,11 @@
 
           <div class="form-group">
             <label for="message">Tell us about your goals</label>
-            <textarea id="message" name="message" placeholder="e.g. Increase online sales, grow Instagram followers, launch a new product..."></textarea>
+            <textarea id="message" name="message" placeholder="e.g. Automate lead follow-up, connect an ERP, launch a chatbot, or improve Meta Ads..."></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-block">Confirm Order via WhatsApp →</button>
-          <p class="form-note">After confirming, you'll be redirected to WhatsApp with your order details pre-filled. No payment required now.</p>
+          <button type="submit" class="btn btn-primary btn-block">Send project brief via WhatsApp <span aria-hidden="true">↗</span></button>
+          <p class="form-note">WhatsApp will open with your project brief pre-filled. No payment is required to get started.</p>
         </form>
 
         <div class="success" id="successMsg">
@@ -112,10 +116,10 @@
         <div id="sumList"></div>
         <div class="summary-total"><span>Total</span><strong id="sumTotal">$0</strong></div>
         <ul>
-          <li>Free AI account audit</li>
-          <li>No setup fees</li>
-          <li>Cancel anytime</li>
-          <li>Dedicated support</li>
+          <li>Scope tailored to your business</li>
+          <li>No payment required to enquire</li>
+          <li>Clear next steps before work begins</li>
+          <li>Human support throughout the process</li>
         </ul>
       </aside>
 
@@ -127,15 +131,15 @@
       <div class="footer-grid">
         <div>
           <a href="/" class="logo"><img src="/assets/logo.svg" alt="DEEP.HQ logo" /> <span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a>
-          <p>AI-powered digital marketing agency specializing in social media management and Meta Ads.</p>
+          <p>AI systems, business integrations, and performance marketing—designed to move your business forward.</p>
         </div>
         <div>
-          <h4>Pages</h4>
+          <h4>Explore</h4>
           <ul>
-            <li><a href="/">Home</a></li>
             <li><a href="/services">Services</a></li>
+            <li><a href="/#about">About DEEP.HQ</a></li>
             <li><a href="/reviews">Reviews</a></li>
-            <li><a href="/order">Order</a></li>
+            <li><a href="/order">Start a project</a></li>
           </ul>
         </div>
         <div>
