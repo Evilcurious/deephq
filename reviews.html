@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reviews — DEEP.HQ</title>
   <meta name="description" content="What clients say about DEEP.HQ — and leave your own review." />
-  <link rel="icon" href="/assets/logo.svg" />
+  <meta name="theme-color" content="#050914" />
+  <link rel="icon" href="/assets/logo.svg?v=blue-black-1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
@@ -14,9 +15,9 @@
 
   <header class="header">
     <div class="container nav">
-      <a href="/" class="logo"><img src="/assets/logo.svg" alt="DEEP.HQ logo" /> <span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a>
-      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
-      <ul class="nav-links">
+      <a href="/" class="logo"><img src="/assets/logo.svg?v=blue-black-1" alt="DEEP.HQ logo" /> <span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+      <ul class="nav-links" id="primary-nav">
         <li><a href="/">Home</a></li>
         <li><a href="/services">Services</a></li>
         <li><a href="/reviews" class="active">Reviews</a></li>
@@ -56,11 +57,11 @@
           <div class="form-group">
             <label>Rating *</label>
             <div class="stars" id="stars">
-              <input type="radio" name="rating" value="5" id="s5" required /><label for="s5" title="5 stars">★</label>
-              <input type="radio" name="rating" value="4" id="s4" /><label for="s4" title="4 stars">★</label>
-              <input type="radio" name="rating" value="3" id="s3" /><label for="s3" title="3 stars">★</label>
-              <input type="radio" name="rating" value="2" id="s2" /><label for="s2" title="2 stars">★</label>
-              <input type="radio" name="rating" value="1" id="s1" /><label for="s1" title="1 star">★</label>
+              <input type="radio" name="rating" value="5" id="s5" aria-label="5 out of 5 stars" required /><label for="s5" title="5 stars">★</label>
+              <input type="radio" name="rating" value="4" id="s4" aria-label="4 out of 5 stars" /><label for="s4" title="4 stars">★</label>
+              <input type="radio" name="rating" value="3" id="s3" aria-label="3 out of 5 stars" /><label for="s3" title="3 stars">★</label>
+              <input type="radio" name="rating" value="2" id="s2" aria-label="2 out of 5 stars" /><label for="s2" title="2 stars">★</label>
+              <input type="radio" name="rating" value="1" id="s1" aria-label="1 out of 5 stars" /><label for="s1" title="1 star">★</label>
             </div>
           </div>
           <div class="form-group"><label for="rtext">Your Review *</label><textarea id="rtext" name="text" required maxlength="600" placeholder="Tell others about your experience with DEEP.HQ…"></textarea></div>
@@ -76,7 +77,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="/" class="logo"><img src="/assets/logo.svg" alt="DEEP.HQ logo" /> <span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a>
+          <a href="/" class="logo"><img src="/assets/logo.svg?v=blue-black-1" alt="DEEP.HQ logo" /> <span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a>
           <p>AI-powered digital marketing agency specializing in social media management and Meta Ads.</p>
         </div>
         <div>

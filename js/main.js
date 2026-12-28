@@ -1,7 +1,35 @@
 // ---------- Shared ----------
 const toggle = document.querySelector('.nav-toggle');
 const links = document.querySelector('.nav-links');
-if (toggle && links) toggle.addEventListener('click', () => links.classList.toggle('open'));
+if (toggle && links) {
+  const closeMenu = () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open navigation menu');
+    toggle.textContent = '☰';
+  };
+
+  toggle.addEventListener('click', () => {
+    const isOpen = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    toggle.textContent = isOpen ? '×' : '☰';
+  });
+  links.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('click', event => {
+    if (links.classList.contains('open') && !links.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && links.classList.contains('open')) {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+  const desktopQuery = window.matchMedia('(min-width: 761px)');
+  const resetMenuOnDesktop = event => { if (event.matches) closeMenu(); };
+  if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', resetMenuOnDesktop);
+  else desktopQuery.addListener(resetMenuOnDesktop);
+}
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtPrice = (site, s) => `${site.currency}${Number(s.price).toLocaleString()}` + (s.period === 'one-time' ? ' one-time' : `/${s.period}`);
@@ -14,12 +42,11 @@ async function loadSite() {
   return (await fetch('/data/site.json?v=' + Date.now(), { cache: 'no-store' })).json();
 }
 
-function serviceCard(site, s, withPrice) {
+function serviceCard(s) {
   return `<a class="card card-link" href="/order?service=${encodeURIComponent(s.id)}" title="Order ${esc(s.name)}">
     <div class="icon">${esc(s.icon)}</div>
     <h3>${esc(s.name)}</h3>
     <p>${esc(s.description)}</p>
-    ${withPrice ? `<div class="price-tag">${esc(fmtPrice(site, s))}</div>` : ''}
     <span class="card-cta">Order this service →</span>
   </a>`;
 }
@@ -38,9 +65,9 @@ loadSite().then(site => {
 
   // Service lists
   const home = document.getElementById('homeServices');
-  if (home) home.innerHTML = site.services.slice(0, 3).map(s => serviceCard(site, s, false)).join('');
+  if (home) home.innerHTML = site.services.slice(0, 3).map(serviceCard).join('');
   const all = document.getElementById('allServices');
-  if (all) all.innerHTML = site.services.map(s => serviceCard(site, s, true)).join('');
+  if (all) all.innerHTML = site.services.map(serviceCard).join('');
 
   // ---------- Order page ----------
   const form = document.getElementById('orderForm');

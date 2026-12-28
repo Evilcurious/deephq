@@ -5,45 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin — DEEP.HQ</title>
   <meta name="robots" content="noindex, nofollow" />
-  <link rel="icon" href="/assets/logo.svg" />
+  <meta name="theme-color" content="#050914" />
+  <link rel="icon" href="/assets/logo.svg?v=blue-black-1" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
   <style>
     body { background: var(--blue-50); }
     .admin { width: min(960px, 94%); margin: 40px auto; }
-    .panel { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin-bottom: 22px; }
-    .panel h2 { color: var(--blue-900); font-size: 1.15rem; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; }
-    .svc { border: 1.5px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 14px; background: var(--blue-50); }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin-bottom: 22px; }
+    .panel h2 { color: var(--text); font-size: 1.15rem; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; }
+    .svc { min-width: 0; overflow-wrap: anywhere; border: 1.5px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 14px; background: var(--surface-raised); }
+    .svc > div { min-width: 0; overflow-wrap: anywhere; }
     .svc .form-row { grid-template-columns: 70px 1fr 120px 130px; }
     .svc textarea { min-height: 70px; }
     .row-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
     .btn-sm { padding: 8px 14px; font-size: .85rem; }
-    .btn-danger { background: #ffe5e5; color: #b00020; }
+    .btn-danger { background: #31151d; color: #ffb4be; border-color: #7b3544; }
+    .btn-danger:hover { background: #451c28; }
     .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--blue-900); color: #fff; padding: 12px 22px; border-radius: 999px; display: none; }
     .toast.show { display: block; }
     .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
     #login { max-width: 420px; margin: 80px auto; }
     #app { display: none; }
-    .save-bar { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--border); padding: 16px 0; display: flex; gap: 10px; justify-content: flex-end; }
+    .save-bar { position: sticky; bottom: 0; background: var(--blue-900); border-top: 1px solid var(--border); padding: 16px 0; display: flex; gap: 10px; justify-content: flex-end; }
   </style>
 </head>
 <body>
   <div class="admin">
     <div id="login" class="panel">
-      <a href="/" class="logo" style="margin-bottom:18px;"><img src="/assets/logo.svg" alt="" /> <span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a>
+      <a href="/" class="logo" style="margin-bottom:18px;"><img src="/assets/logo.svg?v=blue-black-1" alt="" /> <span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a>
       <h2>Admin Login</h2>
       <div class="form-group"><label>Password</label><input type="password" id="pw" placeholder="Admin password" /></div>
       <button class="btn btn-primary btn-block" id="loginBtn">Login</button>
-      <p class="form-note" id="loginErr" style="color:#b00020;"></p>
+      <p class="form-note" id="loginErr" style="color:#ff8f9b;"></p>
     </div>
 
     <div id="app">
       <div class="topbar">
-        <a href="/" class="logo"><img src="/assets/logo.svg" alt="" /> <span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span> <span style="font-weight:500;color:var(--muted);margin-left:8px;">Admin</span></a>
+        <a href="/" class="logo"><img src="/assets/logo.svg?v=blue-black-1" alt="" /> <span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span> <span style="font-weight:500;color:var(--muted);margin-left:8px;">Admin</span></a>
         <div><a href="/" target="_blank" class="btn btn-outline btn-sm">View Site</a> <button class="btn btn-sm btn-danger" id="logout">Logout</button></div>
       </div>
 
-      <p id="storageWarn" style="display:none;color:#b26a00;font-size:.9rem;margin:-8px 0 16px;">⚠ Storage not connected yet — saving is disabled. <span id="diag"></span></p>
+      <p id="storageWarn" style="display:none;color:#ffc36b;font-size:.9rem;margin:-8px 0 16px;">⚠ Storage not connected yet — saving is disabled. <span id="diag"></span></p>
 
       <div class="panel">
         <h2>WhatsApp &amp; Currency</h2>
@@ -202,7 +205,7 @@
         const list = j.reviews || [];
         box.innerHTML = list.length ? list.map(rv => `
           <div class="svc" style="display:flex;justify-content:space-between;gap:14px;align-items:flex-start;">
-            <div><strong>${esc(rv.name)}</strong> <span style="color:#f5b400">${'★'.repeat(rv.rating)}</span> <small style="color:var(--muted)">${esc(rv.business||'')} · ${esc(rv.date||'')}</small><p style="margin-top:6px;color:var(--text)">${esc(rv.text)}</p></div>
+            <div><strong>${esc(rv.name)}</strong> <span style="color:#79b2ff">${'★'.repeat(rv.rating)}</span> <small style="color:var(--muted)">${esc(rv.business||'')} · ${esc(rv.date||'')}</small><p style="margin-top:6px;color:var(--text)">${esc(rv.text)}</p></div>
             <button class="btn btn-sm btn-danger" data-del="${esc(rv.id)}">Delete</button>
           </div>`).join('') : 'No reviews yet.';
       } catch (e) { box.textContent = 'Could not load reviews: ' + e.message; }
