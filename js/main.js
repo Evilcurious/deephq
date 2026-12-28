@@ -1,35 +1,7 @@
 // ---------- Shared ----------
 const toggle = document.querySelector('.nav-toggle');
 const links = document.querySelector('.nav-links');
-if (toggle && links) {
-  const closeMenu = () => {
-    links.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Open navigation menu');
-    toggle.textContent = '☰';
-  };
-
-  toggle.addEventListener('click', () => {
-    const isOpen = links.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(isOpen));
-    toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
-    toggle.textContent = isOpen ? '×' : '☰';
-  });
-  links.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-  document.addEventListener('click', event => {
-    if (links.classList.contains('open') && !links.contains(event.target) && !toggle.contains(event.target)) closeMenu();
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && links.classList.contains('open')) {
-      closeMenu();
-      toggle.focus();
-    }
-  });
-  const desktopQuery = window.matchMedia('(min-width: 761px)');
-  const resetMenuOnDesktop = event => { if (event.matches) closeMenu(); };
-  if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', resetMenuOnDesktop);
-  else desktopQuery.addListener(resetMenuOnDesktop);
-}
+if (toggle && links) toggle.addEventListener('click', () => links.classList.toggle('open'));
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtPrice = (site, s) => `${site.currency}${Number(s.price).toLocaleString()}` + (s.period === 'one-time' ? ' one-time' : `/${s.period}`);
