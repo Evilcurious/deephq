@@ -190,14 +190,16 @@ button, input, select, textarea { font: inherit; }
 .orbit-sphere {
   position: absolute;
   z-index: 1;
-  width: min(62%, 245px);
+  top: 50%;
+  left: 2%;
+  width: min(38%, 205px);
   aspect-ratio: 1;
   overflow: hidden;
   border: 1px solid rgba(185,226,255,.28);
   border-radius: 50%;
   background: radial-gradient(circle at 29% 24%, #c9f4ff 0 2%, #6bd2ff 9%, #368cff 23%, #2152c9 48%, #10234f 72%, #07101f 100%);
   box-shadow: inset -25px -28px 60px rgba(0,0,0,.54), inset 11px 8px 26px rgba(255,255,255,.2), 0 0 70px rgba(53,132,255,.28), 0 34px 70px rgba(0,0,0,.32);
-  transform: translate3d(-12%,-15%,12px) rotateZ(-3deg);
+  transform: translate3d(0,-50%,12px) rotateZ(-3deg);
   animation: sphere-float 8s ease-in-out infinite;
 }
 .orbit-sphere::before {
@@ -234,7 +236,7 @@ button, input, select, textarea { font: inherit; }
   z-index: 8;
   right: 1%;
   bottom: 12px;
-  width: min(390px, 91%);
+  width: min(350px, 58%);
   padding: 18px 20px 14px;
   border: 1px solid rgba(164,200,255,.28);
   border-radius: 20px;
@@ -406,7 +408,8 @@ textarea { min-height: 120px; resize: vertical; }
 
 @keyframes ambient-drift { from { transform: translate3d(0,0,0) scale(.92); opacity: .75; } to { transform: translate3d(-32px,24px,0) scale(1.08); opacity: 1; } }
 @keyframes pulse-ring { 0% { transform: scale(.65); opacity: .8; } 100% { transform: scale(1.9); opacity: 0; } }
-@keyframes sphere-float { 0%,100% { transform: translate3d(-12%,-15%,12px) rotateZ(-3deg); } 50% { transform: translate3d(-12%,-20%,12px) rotateZ(3deg); } }
+@keyframes sphere-float { 0%,100% { transform: translate3d(0,-50%,12px) rotateZ(-3deg); } 50% { transform: translate3d(0,-54%,12px) rotateZ(3deg); } }
+@keyframes sphere-float-mobile { 0%,100% { transform: translate3d(-50%,0,12px) rotateZ(-3deg); } 50% { transform: translate3d(-50%,-7px,12px) rotateZ(3deg); } }
 @keyframes orbit-spin-one { from { transform: rotateX(67deg) rotateZ(-23deg) rotate(0); } to { transform: rotateX(67deg) rotateZ(-23deg) rotate(360deg); } }
 @keyframes orbit-spin-two { from { transform: rotateY(63deg) rotateZ(25deg) rotate(360deg); } to { transform: rotateY(63deg) rotateZ(25deg) rotate(0); } }
 @keyframes orbit-spin-three { from { transform: rotateY(68deg) rotateX(18deg) rotate(0); } to { transform: rotateY(68deg) rotateX(18deg) rotate(360deg); } }
@@ -480,8 +483,8 @@ textarea { min-height: 120px; resize: vertical; }
   .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
   .hero-actions .btn { min-height: 48px; padding: 11px 13px; font-size: .83rem; }
   .hero-footnote { flex-wrap: wrap; margin-top: 20px; font-size: .72rem; }
-  .hero-visual { min-height: 380px; margin-top: 8px; }
-  .orbit-sphere { width: 55%; }
+  .hero-visual { min-height: 500px; margin-top: 8px; }
+  .orbit-sphere { top: 0; left: 50%; width: min(56%, 180px); transform: translate3d(-50%,0,12px) rotateZ(-3deg); animation-name: sphere-float-mobile; }
   .orbit-ring { width: 96%; height: 132px; }
   .orbit-ring-two { width: 84%; height: 174px; }
   .orbit-ring-three { width: 74%; height: 220px; }
@@ -490,9 +493,7 @@ textarea { min-height: 120px; resize: vertical; }
   .metric strong { font-size: 1.08rem; }
   .metric-label { font-size: .59rem; }
   .bars { height: 37px; }
-  .hero-float-chip { padding: 8px 10px; font-size: .58rem; }
-  .chip-top { top: 2%; left: 0; }
-  .chip-bottom { top: 14%; bottom: auto; left: auto; right: 0; }
+  .hero-float-chip { display: none; }
   .orbit-node { width: 34px; height: 34px; border-radius: 11px; }
   .section { padding: 74px 0; }
   .section-head { margin-bottom: 36px; }
