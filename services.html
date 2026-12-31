@@ -4,84 +4,94 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Services — DEEP.HQ</title>
-  <meta name="description" content="DeepHQ services: social media management, Meta Ads management, AI content creation, analytics and more." />
-  <meta name="theme-color" content="#050914" />
-  <link rel="icon" href="/assets/logo.svg?v=blue-black-2" />
+  <meta name="description" content="Explore DEEP.HQ social media management, Meta Ads, AI content, analytics, growth strategy and creative services." />
+  <meta name="theme-color" content="#f4f4ed" />
+  <meta property="og:title" content="Services — DEEP.HQ" />
+  <meta property="og:description" content="Strategy, creative and marketing services for your next stage of growth." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
-
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="header">
     <div class="container nav">
-      <a href="/" class="logo"><img src="/assets/logo.svg?v=blue-black-2" alt="DEEP.HQ logo" /> <span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a>
+      <a href="/" class="logo" aria-label="DEEP.HQ home"><img src="/assets/logo.svg" alt="" /><span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a>
       <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
       <ul class="nav-links" id="primary-nav">
         <li><a href="/">Home</a></li>
-        <li><a href="/services" class="active">Services</a></li>
+        <li><a href="/services" class="active" aria-current="page">Services</a></li>
         <li><a href="/reviews">Reviews</a></li>
-        <li><a href="/order" class="btn btn-primary" style="padding:10px 22px;">Order Now</a></li>
+        <li><a href="/order" class="btn btn-primary">Start a project <span aria-hidden="true">↗</span></a></li>
       </ul>
     </div>
   </header>
 
-  <section class="page-hero">
-    <div class="container">
-      <span class="eyebrow">Our Services</span>
-      <h1>AI-Powered Marketing Services</h1>
-      <p>Full-service social media and Meta Ads management, built to deliver measurable growth for your brand.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="grid grid-3" id="allServices"></div>
-      <div style="text-align:center;margin-top:44px;">
-        <a href="/order" class="btn btn-primary">Order Services →</a>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Services / What we do</span>
+          <h1>Good work. <em>Moving forward.</em></h1>
+        </div>
+        <div class="page-hero-aside">
+          <p>Choose the support that fits your next move. We bring focused thinking and consistent execution to every part of your growth plan.</p>
+          <div class="page-hero-meta"><span>Strategy</span><span>Creative</span><span>Performance</span></div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="cta">
-        <h2>Not Sure What You Need?</h2>
-        <p>Place an order and our team will recommend the best setup for your goals on WhatsApp — free of charge.</p>
-        <a href="/order" class="btn btn-light">Order Now</a>
+    <section class="section" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div><span class="eyebrow">How we can help</span><h2 id="services-heading">Pick a place <em>to begin.</em></h2></div>
+          <p>Every brand is different. Start with one service or combine a few to build a joined-up approach. Service pricing is shown in the order flow.</p>
+        </div>
+        <div class="grid grid-3" id="allServices" aria-live="polite">
+          <a class="service-card card-link" href="/order?service=social-media"><div class="service-card-top"><span class="service-icon" aria-hidden="true">📱</span><span class="service-arrow" aria-hidden="true">↗</span></div><span class="service-meta">Social presence</span><h3>Social Media Management</h3><p>Content planning, design, publishing and community engagement across the platforms your audience uses.</p><span class="service-card-bottom"><span>Start with this service</span><span aria-hidden="true">→</span></span></a>
+          <a class="service-card card-link" href="/order?service=meta-ads"><div class="service-card-top"><span class="service-icon" aria-hidden="true">🎯</span><span class="service-arrow" aria-hidden="true">↗</span></div><span class="service-meta">Paid growth</span><h3>Meta Ads Management</h3><p>Audience research, campaign creative and testing designed to turn attention into meaningful action.</p><span class="service-card-bottom"><span>Start with this service</span><span aria-hidden="true">→</span></span></a>
+          <a class="service-card card-link" href="/order?service=ai-content"><div class="service-card-top"><span class="service-icon" aria-hidden="true">✳</span><span class="service-arrow" aria-hidden="true">↗</span></div><span class="service-meta">Content studio</span><h3>AI Content Creation</h3><p>Useful, on-brand captions, visuals and short-form concepts—made with AI, refined by people.</p><span class="service-card-bottom"><span>Start with this service</span><span aria-hidden="true">→</span></span></a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="section method-section">
+      <div class="container method-grid">
+        <div class="method-copy">
+          <span class="eyebrow eyebrow-light"><span class="eyebrow-dot" aria-hidden="true"></span> Built around your goals</span>
+          <h2>Clarity first. <em>Then momentum.</em></h2>
+          <p>Not sure which service is right? Start a project and tell us what you’re working toward. We’ll help you shape the right next step.</p>
+          <a href="/order" class="btn btn-light">Tell us what you need <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="method-steps">
+          <article class="method-step"><span class="method-step-num">01</span><div><h3>Share the context</h3><p>Tell us about your business, goals and the challenge you want to solve.</p></div><span class="method-step-arrow" aria-hidden="true">↗</span></article>
+          <article class="method-step"><span class="method-step-num">02</span><div><h3>Choose the right mix</h3><p>We’ll recommend a practical combination of services around your priorities.</p></div><span class="method-step-arrow" aria-hidden="true">↗</span></article>
+          <article class="method-step"><span class="method-step-num">03</span><div><h3>Get moving</h3><p>Align on the plan, begin the work and keep improving as we learn.</p></div><span class="method-step-arrow" aria-hidden="true">↗</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section">
+      <div class="container cta-card">
+        <div><span class="eyebrow">Have a question?</span><h2>Let’s find your <em>next move.</em></h2><p>Give us the goal; we’ll help make the path clearer.</p></div>
+        <div class="cta-actions"><a href="/order" class="btn btn-primary">Start a project <span aria-hidden="true">↗</span></a><a data-wa="link" href="https://wa.me/923296976009" target="_blank" rel="noopener" class="btn btn-outline">Chat on WhatsApp</a></div>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
-        <div>
-          <a href="/" class="logo"><img src="/assets/logo.svg?v=blue-black-2" alt="DEEP.HQ logo" /> <span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a>
-          <p>AI-powered digital marketing agency specializing in social media management and Meta Ads.</p>
-        </div>
-        <div>
-          <h4>Pages</h4>
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/services">Services</a></li>
-        <li><a href="/reviews">Reviews</a></li>
-            <li><a href="/order">Order</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Contact</h4>
-          <ul>
-            <li>hello@deephq.agency</li>
-            <li><a data-wa="text" href="https://wa.me/923296976009" target="_blank">+923296976009</a> (WhatsApp)</li>
-            <li>Mon–Fri, 9am–6pm</li>
-          </ul>
-        </div>
+        <div class="footer-brand"><a href="/" class="logo"><img src="/assets/logo.svg" alt="" /><span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a><p>A growth studio bringing strategy, creative and performance together to help ambitious brands move forward.</p></div>
+        <div><h4>Explore</h4><ul><li><a href="/">Home</a></li><li><a href="/services">Services</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/order">Start a project</a></li></ul></div>
+        <div><h4>Say hello</h4><ul><li><a href="mailto:hello@deephq.agency">hello@deephq.agency</a></li><li><a data-wa="text" href="https://wa.me/923296976009" target="_blank" rel="noopener">+923296976009</a> <span>· WhatsApp</span></li><li>Mon–Fri, 9am–6pm</li></ul></div>
       </div>
-      <div class="footer-bottom">© 2026 DEEP.HQ. All rights reserved.</div>
+      <div class="footer-bottom"><span>© 2026 DEEP.HQ. All rights reserved.</span></div>
     </div>
   </footer>
-
   <script src="/js/main.js"></script>
 </body>
 </html>

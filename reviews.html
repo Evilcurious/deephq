@@ -3,105 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reviews — DEEP.HQ</title>
-  <meta name="description" content="What clients say about DEEP.HQ — and leave your own review." />
-  <meta name="theme-color" content="#050914" />
-  <link rel="icon" href="/assets/logo.svg?v=blue-black-2" />
+  <title>Client Reviews — DEEP.HQ</title>
+  <meta name="description" content="Read client feedback about working with DEEP.HQ, or share your own experience." />
+  <meta name="theme-color" content="#f4f4ed" />
+  <meta property="og:title" content="Client Reviews — DEEP.HQ" />
+  <meta property="og:description" content="Hear from the brands growing with DEEP.HQ." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
-
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="header">
     <div class="container nav">
-      <a href="/" class="logo"><img src="/assets/logo.svg?v=blue-black-2" alt="DEEP.HQ logo" /> <span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a>
+      <a href="/" class="logo" aria-label="DEEP.HQ home"><img src="/assets/logo.svg" alt="" /><span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a>
       <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
       <ul class="nav-links" id="primary-nav">
         <li><a href="/">Home</a></li>
         <li><a href="/services">Services</a></li>
-        <li><a href="/reviews" class="active">Reviews</a></li>
-        <li><a href="/order" class="btn btn-primary" style="padding:10px 22px;">Order Now</a></li>
+        <li><a href="/reviews" class="active" aria-current="page">Reviews</a></li>
+        <li><a href="/order" class="btn btn-primary">Start a project <span aria-hidden="true">↗</span></a></li>
       </ul>
     </div>
   </header>
 
-  <section class="page-hero">
-    <div class="container">
-      <span class="eyebrow">Reviews</span>
-      <h1>What Our Clients Say</h1>
-      <p>Real feedback from the brands we work with. Worked with us? Share your experience below.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="reviews-head">
-        <div class="rating-summary" id="ratingSummary"><strong>—</strong><span>No reviews yet</span></div>
-        <a href="#write" class="btn btn-primary">Write a Review</a>
+  <main id="main">
+    <section class="page-hero page-hero-compact">
+      <div class="container page-hero-grid">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Notes from our clients</span>
+          <h1>Good things happen <em>together.</em></h1>
+        </div>
+        <div class="page-hero-aside">
+          <p>Every partnership teaches us something. Read what clients have shared, then add your own experience if we’ve worked together.</p>
+          <div class="page-hero-meta"><span>Real people</span><span>Honest feedback</span><span>Always learning</span></div>
+        </div>
       </div>
-      <div class="grid grid-3" id="reviewsList"><p style="color:var(--muted)">Loading reviews…</p></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section alt" id="write">
-    <div class="container" style="max-width:720px;">
-      <div class="form-card">
-        <form id="reviewForm" novalidate>
-          <h2>Write a Review</h2>
-          <p>Your review will be published on this page.</p>
-          <div class="form-row">
-            <div class="form-group"><label for="rname">Your Name *</label><input id="rname" name="name" required maxlength="60" placeholder="Jane Doe" /></div>
-            <div class="form-group"><label for="rbusiness">Business / Role</label><input id="rbusiness" name="business" maxlength="80" placeholder="Founder, Brand Co." /></div>
+    <section class="section" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="reviews-head">
+          <div>
+            <span class="eyebrow">Client voices</span>
+            <h2 id="reviews-heading">What clients <em>say.</em></h2>
+            <div class="rating-summary" id="ratingSummary" aria-live="polite"><strong>—</strong><span>No reviews yet</span></div>
           </div>
-          <div class="form-group">
-            <label>Rating *</label>
-            <div class="stars" id="stars">
-              <input type="radio" name="rating" value="5" id="s5" required /><label for="s5" title="5 stars">★</label>
-              <input type="radio" name="rating" value="4" id="s4" /><label for="s4" title="4 stars">★</label>
-              <input type="radio" name="rating" value="3" id="s3" /><label for="s3" title="3 stars">★</label>
-              <input type="radio" name="rating" value="2" id="s2" /><label for="s2" title="2 stars">★</label>
-              <input type="radio" name="rating" value="1" id="s1" /><label for="s1" title="1 star">★</label>
+          <a href="#write" class="btn btn-primary">Share your experience <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="grid grid-3" id="reviewsList" aria-live="polite"><p class="review-empty">Loading reviews…</p></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="write">
+      <div class="container" style="max-width:800px;">
+        <div class="form-card">
+          <span class="form-step-label">Your perspective matters</span>
+          <form id="reviewForm" novalidate>
+            <h2>Write a review</h2>
+            <p>Your review will be published on this page. Please keep it thoughtful and genuine.</p>
+            <div class="form-row">
+              <div class="form-group"><label for="rname">Your name *</label><input id="rname" name="name" required maxlength="60" placeholder="Your name" autocomplete="name" /></div>
+              <div class="form-group"><label for="rbusiness">Business or role</label><input id="rbusiness" name="business" maxlength="80" placeholder="Founder, Brand Co." /></div>
             </div>
-          </div>
-          <div class="form-group"><label for="rtext">Your Review *</label><textarea id="rtext" name="text" required maxlength="600" placeholder="Tell others about your experience with DEEP.HQ…"></textarea></div>
-          <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
-          <button type="submit" class="btn btn-primary btn-block">Submit Review</button>
-          <p class="form-note" id="reviewNote"></p>
-        </form>
+            <div class="form-group">
+              <span class="form-group-label" id="ratingLabel">Your rating *</span>
+              <div class="stars" id="stars" role="radiogroup" aria-labelledby="ratingLabel">
+                <input type="radio" name="rating" value="5" id="s5" required /><label for="s5" title="5 stars" aria-label="5 stars">★</label>
+                <input type="radio" name="rating" value="4" id="s4" /><label for="s4" title="4 stars" aria-label="4 stars">★</label>
+                <input type="radio" name="rating" value="3" id="s3" /><label for="s3" title="3 stars" aria-label="3 stars">★</label>
+                <input type="radio" name="rating" value="2" id="s2" /><label for="s2" title="2 stars" aria-label="2 stars">★</label>
+                <input type="radio" name="rating" value="1" id="s1" /><label for="s1" title="1 star" aria-label="1 star">★</label>
+              </div>
+            </div>
+            <div class="form-group"><label for="rtext">Your review *</label><textarea id="rtext" name="text" required maxlength="600" placeholder="Tell others about your experience with DEEP.HQ…"></textarea></div>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+            <button type="submit" class="btn btn-primary btn-block">Submit review <span aria-hidden="true">↗</span></button>
+            <p class="form-note" id="reviewNote" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
-        <div>
-          <a href="/" class="logo"><img src="/assets/logo.svg?v=blue-black-2" alt="DEEP.HQ logo" /> <span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a>
-          <p>AI-powered digital marketing agency specializing in social media management and Meta Ads.</p>
-        </div>
-        <div>
-          <h4>Pages</h4>
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/services">Services</a></li>
-            <li><a href="/reviews">Reviews</a></li>
-            <li><a href="/order">Order</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Contact</h4>
-          <ul>
-            <li>hello@deephq.agency</li>
-            <li><a data-wa="text" href="https://wa.me/923296976009" target="_blank">+923296976009</a> (WhatsApp)</li>
-            <li>Mon–Fri, 9am–6pm</li>
-          </ul>
-        </div>
+        <div class="footer-brand"><a href="/" class="logo"><img src="/assets/logo.svg" alt="" /><span class="wm">DEEP<span class="dot">.</span><span class="hq">HQ</span></span></a><p>A growth studio bringing strategy, creative and performance together to help ambitious brands move forward.</p></div>
+        <div><h4>Explore</h4><ul><li><a href="/">Home</a></li><li><a href="/services">Services</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/order">Start a project</a></li></ul></div>
+        <div><h4>Say hello</h4><ul><li><a href="mailto:hello@deephq.agency">hello@deephq.agency</a></li><li><a data-wa="text" href="https://wa.me/923296976009" target="_blank" rel="noopener">+923296976009</a> <span>· WhatsApp</span></li><li>Mon–Fri, 9am–6pm</li></ul></div>
       </div>
-      <div class="footer-bottom">© 2026 DEEP.HQ. All rights reserved.</div>
+      <div class="footer-bottom"><span>© 2026 DEEP.HQ. All rights reserved.</span></div>
     </div>
   </footer>
-
   <script src="/js/main.js"></script>
 </body>
 </html>
