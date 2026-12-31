@@ -86,6 +86,65 @@ function serviceCard(service) {
   </a>`;
 }
 
+function enhanceServiceCards(container) {
+  if (!container) return;
+  const cards = [...container.querySelectorAll('.service-card')];
+  if (!cards.length) return;
+
+  if (!reducedMotion && 'IntersectionObserver' in window && typeof Element.prototype.animate === 'function') {
+    const observer = new IntersectionObserver((entries, activeObserver) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        activeObserver.unobserve(entry.target);
+        const index = Number(entry.target.dataset.motionIndex || 0);
+        const animation = entry.target.animate([
+          { opacity: 0, translate: '0px 18px', filter: 'blur(3px)' },
+          { opacity: 1, translate: '0px 0px', filter: 'blur(0px)' }
+        ], {
+          duration: 560,
+          delay: Math.min(index, 4) * 75,
+          easing: 'cubic-bezier(.22,1,.36,1)',
+          fill: 'backwards'
+        });
+        animation.addEventListener('finish', () => animation.cancel(), { once: true });
+      });
+    }, { threshold: .14, rootMargin: '0px 0px -4% 0px' });
+    cards.forEach((card, index) => {
+      card.dataset.motionIndex = String(index);
+      observer.observe(card);
+    });
+  }
+
+  if (!finePointer || reducedMotion) return;
+  cards.forEach((card) => {
+    let frame = 0;
+    const tiltCard = (event) => {
+      const bounds = card.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        card.style.setProperty('--card-tilt-x', `${((x - .5) * 4.4).toFixed(2)}deg`);
+        card.style.setProperty('--card-tilt-y', `${((.5 - y) * 4.4).toFixed(2)}deg`);
+        card.style.setProperty('--card-glow-x', `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty('--card-glow-y', `${(y * 100).toFixed(1)}%`);
+      });
+    };
+    const resetCard = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      card.style.removeProperty('--card-tilt-x');
+      card.style.removeProperty('--card-tilt-y');
+      card.style.removeProperty('--card-glow-x');
+      card.style.removeProperty('--card-glow-y');
+    };
+    card.addEventListener('pointermove', tiltCard, { passive: true });
+    card.addEventListener('pointerleave', resetCard, { passive: true });
+    card.addEventListener('pointercancel', resetCard, { passive: true });
+  });
+}
+
 loadSite().then((site) => {
   // Keep contact details and home stats editable in the admin panel.
   document.querySelectorAll('[data-wa]').forEach((anchor) => {
@@ -97,9 +156,15 @@ loadSite().then((site) => {
   });
 
   const home = document.getElementById('homeServices');
-  if (home) home.innerHTML = (site.services || []).slice(0, 3).map(serviceCard).join('');
+  if (home) {
+    home.innerHTML = (site.services || []).slice(0, 3).map(serviceCard).join('');
+    enhanceServiceCards(home);
+  }
   const all = document.getElementById('allServices');
-  if (all) all.innerHTML = (site.services || []).map(serviceCard).join('');
+  if (all) {
+    all.innerHTML = (site.services || []).map(serviceCard).join('');
+    enhanceServiceCards(all);
+  }
 
   const form = document.getElementById('orderForm');
   if (!form) return;
@@ -170,7 +235,10 @@ loadSite().then((site) => {
 }).catch((error) => {
   console.error(error);
   const cards = document.getElementById('homeServices') || document.getElementById('allServices');
-  if (cards) cards.setAttribute('data-load-error', 'true');
+  if (cards) {
+    cards.setAttribute('data-load-error', 'true');
+    enhanceServiceCards(cards);
+  }
 });
 
 // Reviews page
