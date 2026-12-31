@@ -26,6 +26,38 @@ if (toggle && links) {
   });
 }
 
+// Add a restrained pointer-driven 3D tilt to the homepage orbit graphic on mouse devices.
+const heroArt = document.querySelector('.hero-art');
+const orbitAssembly = heroArt?.querySelector('.art-orbit-assembly');
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (heroArt && orbitAssembly && finePointer && !reducedMotion) {
+  let frame = 0;
+  const moveOrbit = (event) => {
+    const bounds = heroArt.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width - .5) * 2));
+    const y = Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height - .5) * 2));
+    if (frame) cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      orbitAssembly.style.setProperty('--orbit-shift-x', `${(x * 6).toFixed(1)}px`);
+      orbitAssembly.style.setProperty('--orbit-shift-y', `${(y * 6).toFixed(1)}px`);
+      orbitAssembly.style.setProperty('--orbit-tilt-x', `${(-y * 8).toFixed(1)}deg`);
+      orbitAssembly.style.setProperty('--orbit-tilt-y', `${(x * 8).toFixed(1)}deg`);
+    });
+  };
+  const resetOrbit = () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    orbitAssembly.style.setProperty('--orbit-shift-x', '0px');
+    orbitAssembly.style.setProperty('--orbit-shift-y', '0px');
+    orbitAssembly.style.setProperty('--orbit-tilt-x', '0deg');
+    orbitAssembly.style.setProperty('--orbit-tilt-y', '0deg');
+  };
+  heroArt.addEventListener('pointermove', moveOrbit, { passive: true });
+  heroArt.addEventListener('pointerleave', resetOrbit, { passive: true });
+  heroArt.addEventListener('pointercancel', resetOrbit, { passive: true });
+}
+
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[char]));
