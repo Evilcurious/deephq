@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
   <title id="title">DEEP.HQ</title>
-  <rect width="64" height="64" rx="18" fill="#183126"/>
-  <path d="M15 16h14c12.7 0 21 7.2 21 16s-8.3 16-21 16H15V16Zm9 7v18h5c7.3 0 12-3.4 12-9s-4.7-9-12-9h-5Z" fill="#f4f4ed"/>
-  <circle cx="47" cy="45" r="5" fill="#c9ef70"/>
+  <rect width="64" height="64" rx="18" fill="#17375e"/>
+  <path d="M15 16h14c12.7 0 21 7.2 21 16s-8.3 16-21 16H15V16Zm9 7v18h5c7.3 0 12-3.4 12-9s-4.7-9-12-9h-5Z" fill="#f4f7fb"/>
+  <circle cx="47" cy="45" r="5" fill="#93cfff"/>
 </svg>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin — DEEP.HQ</title>
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#e9eee5" />
+  <meta name="theme-color" content="#e9f0f8" />
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -194,7 +194,7 @@
         const list = j.reviews || [];
         box.innerHTML = list.length ? list.map(rv => `
           <div class="svc" style="display:flex;justify-content:space-between;gap:14px;align-items:flex-start;">
-            <div><strong>${esc(rv.name)}</strong> <span style="color:#718e43">${'★'.repeat(rv.rating)}</span> <small style="color:var(--muted)">${esc(rv.business||'')} · ${esc(rv.date||'')}</small><p style="margin-top:6px;color:var(--text)">${esc(rv.text)}</p></div>
+            <div><strong>${esc(rv.name)}</strong> <span style="color:#3977c2">${'★'.repeat(rv.rating)}</span> <small style="color:var(--muted)">${esc(rv.business||'')} · ${esc(rv.date||'')}</small><p style="margin-top:6px;color:var(--text)">${esc(rv.text)}</p></div>
             <button class="btn btn-sm btn-danger" data-del="${esc(rv.id)}">Delete</button>
           </div>`).join('') : 'No reviews yet.';
       } catch (e) { box.textContent = 'Could not load reviews: ' + e.message; }
